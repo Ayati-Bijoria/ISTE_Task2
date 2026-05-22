@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secured Profile Registry</title>
+  <link href="./task2.css" rel="stylesheet" />
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-tag">// CLASSIFIED SYSTEM //</div>
+    <h1>SECURED PROFILE<br>REGISTRY</h1>
+    <div class="header-line"></div>
+  </header>
+
+  <!-- INPUT FORM -->
+  <div class="panel" style="animation-delay:.1s">
+    <div class="panel-title">New Profile Entry</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="inp-name" placeholder="e.g. Ayati Bijoria" autocomplete="off"required/>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="inp-email" placeholder="e.g. ayati@gmail.com" autocomplete="off" required/>
+      </div>
+      <div class="field">
+        <label>Access Password</label>
+        <input type="password" id="inp-password" placeholder="Set a secure password" autocomplete="off" required/>
+      </div>
+      <div class="field">
+        <label>Age</label>
+        <input type="number" id="inp-age" placeholder="e.g. 28" min="1" max="120" autocomplete="off"/>
+      </div>
+    </div>
+    <div class="save-row">
+      <button class="btn btn-primary" onclick="saveProfile()">→▶ Save Data</button>
+    </div>
+  </div>
+
+  <!-- PROFILE LIST -->
+  <div class="panel" style="animation-delay:.2s">
+    <div class="panel-title" style="justify-content: space-between; flex-wrap:wrap; gap:8px;">
+      <span>Profile Registry</span>
+      <span class="count-badge" id="count-badge">0 records</span>
+    </div>
+    <div class="status-bar">
+      <div class="status-dot"></div>
+      <span>ONLINE SYSTEM — PASSWORDS ENCRYPTED — READ WITH AUTH</span>
+    </div>
+    <div id="profiles-list">
+      <div class="empty-state">
+        <div class="icon">🔒</div>
+        <div>NO RECORDS FOUND<br>ADD A PROFILE ABOVE</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PASSWORD GATE MODAL -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <h2>🔐 AUTH REQUIRED</h2>
+    <p>Enter the password for this profile to proceed.</p>
+    <div class="field">
+      <label>Account Password</label>
+      <input type="password" id="auth-input" placeholder="••••••••" autocomplete="off"
+             onkeydown="if(event.key==='Enter')confirmAuth()"/>
+    </div>
+    <div id="auth-error" style="color:var(--danger);font-size:11px;letter-spacing:2px;margin-bottom:14px;display:none;">
+      ⚠ INCORRECT PASSWORD. ACCESS DENIED.
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeAuthModal()">CANCEL</button>
+      <button class="btn btn-primary" onclick="confirmAuth()">CONFIRM</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h2>✏ EDIT PROFILE</h2>
+    <p>Modify the profile information below.</p>
+    <div class="edit-grid">
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="edit-name" autocomplete="off"/>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="edit-email" autocomplete="off"/>
+      </div>
+      <div class="field" style="grid-column: 1 / -1;">
+        <label>Age</label>
+        <input type="number" id="edit-age" min="1" max="120" autocomplete="off"/>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeEditModal()">CANCEL</button>
+      <button class="btn btn-primary" onclick="saveEdit()">▶ SAVE CHANGES</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+<script src="./task2.js"></script>
+</body>
+</html>
