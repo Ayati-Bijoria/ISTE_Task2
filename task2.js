@@ -1,4 +1,6 @@
-
+function persist() {
+    localStorage.setItem('spr_profiles', JSON.stringify(profiles));
+  }
   /* ── STATE ── */
   let profiles = JSON.parse(localStorage.getItem('spr_profiles') || '[]');
   let pendingAction = null; // { type: 'edit'|'delete', index: number }
@@ -141,9 +143,6 @@
   }
 
   /* ── UTILS ── */
-  function persist() {
-    localStorage.setItem('spr_profiles', JSON.stringify(profiles));
-  }
 
   
 
